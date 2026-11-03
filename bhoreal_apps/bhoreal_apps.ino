@@ -3,12 +3,13 @@
 //
 // Games (BHOREAL_GAMES), each app a 2x2 icon:
 //   rows 0-1, cols 0-1  reaction duel for two (red half above, blue below)
-//   rows 0-1, cols 3-4  Pong for two (red and blue paddles, white ball)
+//   rows 0-1, cols 3-4  Pong for two (red paddle and white ball above, blue paddle below)
+//   rows 0-1, cols 6-7  tic-tac-toe for two (red and green, crossed)
 //   rows 3-4, cols 0-1  whack-a-mole (brown)
 //   rows 3-4, cols 3-4  Simon (green, red, yellow, blue)
 //   rows 6-7, cols 0-1  memory / pairs (red and blue, crossed)
 //   rows 6-7, cols 3-4  Frogger (a red car above, the green frog below)
-//   rows 3-4, cols 6-7  Snake (green snake, red apple)
+//   rows 3-4, cols 6-7  Snake (green snake head and body, red apple)
 //   rows 6-7, cols 6-7  Connect 4 (red and yellow discs on a blue board)
 //
 // Music (BHOREAL_MUSIC):
@@ -49,10 +50,11 @@ const Entry entries[] = {
   {&simon::app, 3, 3, {{0, 120, 0}, {120, 0, 0}, {110, 90, 0}, {0, 30, 130}}, "simon"},
   {&memory::app, 6, 0, {{130, 0, 0}, {0, 0, 140}, {0, 0, 140}, {130, 0, 0}}, "memory"},
   {&frogger::app, 6, 3, {GREY, {200, 0, 0}, {40, 220, 0}, GREY}, "frogger"},
-  {&snake::app, 3, 6, {{60, 200, 0}, {200, 0, 0}, {0, 60, 0}, {0, 0, 0}}, "snake"},
+  {&snake::app, 3, 6, {{60, 200, 0}, {200, 0, 0}, {0, 120, 0}, {0, 120, 0}}, "snake"},
   {&connect4::app, 6, 6, {DARK_BLUE, {190, 150, 0}, {200, 0, 0}, {190, 150, 0}}, "connect4"},
   {&duel::app, 0, 0, {RED, RED, BLUE, BLUE}, "duel"},
-  {&pong::app, 0, 3, {RED, {150, 150, 150}, {0, 0, 0}, BLUE}, "pong"},
+  {&pong::app, 0, 3, {RED, {150, 150, 150}, BLUE, BLUE}, "pong"},
+  {&tictactoe::app, 0, 6, {RED, {40, 200, 0}, {40, 200, 0}, RED}, "tictactoe"},
 #endif
 #ifdef BHOREAL_MUSIC
   {&seq::app, 3, 0, {TEAL, TEAL, TEAL, TEAL}, "seq"},

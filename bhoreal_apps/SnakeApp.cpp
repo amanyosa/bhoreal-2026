@@ -1,10 +1,11 @@
 // Snake: eat the red apples and grow, without biting your own tail.
 //
 // Grid layout:
-//   row 0      col 0-2 = speed 1-3 (green to red bar), col 6 = start,
-//              col 7 = stop
-//   rows 1-7   the field. The snake wraps around the edges (kinder for
-//              small children); only biting itself ends the game.
+//   row 0      col 0-2 = speed 1-3 (green to red bar), col 4 = walls
+//              (teal: the snake wraps around the edges, kinder for small
+//              children; orange: touching an edge ends the game),
+//              col 6 = start, col 7 = stop
+//   rows 1-7   the field. Biting itself always ends the game.
 //
 // To steer, tap the field on the side you want to turn to: while moving up
 // or down, tap left or right of the head; while moving sideways, tap above
@@ -17,6 +18,7 @@ namespace snake {
 
 const uint8_t CONTROL_ROW = 0;
 const uint8_t SPEEDS = 3;
+const uint8_t WALLS_COL = 4;
 const uint8_t START_COL = 6;
 const uint8_t STOP_COL = 7;
 const uint8_t FIRST_ROW = 1;
@@ -35,6 +37,7 @@ enum State : uint8_t { IDLE, PLAYING, CRASHED, GAME_OVER };
 
 State state = IDLE;
 uint8_t speed = 1;
+bool walls = false;
 // Body as a ring buffer of field cells (row * COLS + col), head at `head`.
 uint8_t body[CELLS];
 uint8_t head, length;
@@ -71,11 +74,20 @@ void startGame() {
   nextStep = millis() + stepMs[speed - 1];
 }
 
+void crash() {
+  state = CRASHED;
+  crashedAt = millis();
+}
+
 void step() {
   dir = nextDir;
   uint8_t h = cellAt(0);
   int8_t row = h / COLS + dRow[dir];
   int8_t col = h % COLS + dCol[dir];
+  if (walls && (row < 0 || row >= ROWS || col < 0 || col >= COLS)) {
+    crash();
+    return;
+  }
   row = (row + ROWS) % ROWS;  // wrap around the edges
   col = (col + COLS) % COLS;
   uint8_t next = row * COLS + col;
@@ -84,8 +96,7 @@ void step() {
   // The tail moves away this step unless the snake grows, so it is safe.
   for (uint8_t i = 0; i < length - (grows ? 0 : 1); i++) {
     if (cellAt(i) == next) {
-      state = CRASHED;
-      crashedAt = millis();
+      crash();
       return;
     }
   }
@@ -104,6 +115,7 @@ void press(uint8_t row, uint8_t col) {
   if (row == CONTROL_ROW) {
     bool busy = state == PLAYING || state == CRASHED;
     if (col < SPEEDS && !busy) speed = col + 1;
+    else if (col == WALLS_COL && !busy) walls = !walls;
     else if (col == START_COL && !busy) startGame();
     else if (col == STOP_COL) state = IDLE;
     return;
@@ -143,6 +155,8 @@ void render() {
   bool busy = state == PLAYING || state == CRASHED;
   for (uint8_t i = 0; i < speed; i++)
     bhoreal::setPixel(CONTROL_ROW, i, speedColor[i][0], speedColor[i][1], speedColor[i][2]);
+  if (walls) bhoreal::setPixel(CONTROL_ROW, WALLS_COL, 160, 60, 0);
+  else bhoreal::setPixel(CONTROL_ROW, WALLS_COL, 0, 90, 70);
   bhoreal::setPixel(CONTROL_ROW, START_COL, 0, busy ? 30 : 80, 0);
   bhoreal::setPixel(CONTROL_ROW, STOP_COL, busy ? 80 : 30, 0, 0);
 

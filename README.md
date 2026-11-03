@@ -13,7 +13,7 @@ Firmwares nous per al Bhoreal SLIM (graella de 8×8 botons amb LEDs RGB, ATmega3
 | `backup_bhoreal/` | Còpia del firmware original llegit de la placa abans de tocar res |
 
 ### Firmware de jocs
-Pica el talp, Simon, Memory (parelles), Frogger, Serp, Connecta 4, Duel de reflexos (2 jugadors) i Pong (2 jugadors).
+Pica el talp, Simon, Memory (parelles), Frogger, Serp, Connecta 4, Duel de reflexos (2 jugadors), Pong (2 jugadors) i 3 en ratlla (2 jugadors o contra la màquina).
 
 ### Firmware de música
 Seqüenciador per passos (bateria + melodia, 8 memòries) i seqüenciador generatiu de boles. Envien MIDI per USB, i la web app els fa sonar a Chrome.

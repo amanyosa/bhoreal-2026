@@ -16,7 +16,7 @@ BIN="$A15/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin"
 OUT="$HERE/build"
 
 COMMON=(BhorealHw.cpp UsbMidi.cpp Draw.cpp bhoreal_apps.ino)
-GAMES=(TalpsApp.cpp SimonApp.cpp MemoryApp.cpp FroggerApp.cpp SnakeApp.cpp Connect4App.cpp DuelApp.cpp PongApp.cpp)
+GAMES=(TalpsApp.cpp SimonApp.cpp MemoryApp.cpp FroggerApp.cpp SnakeApp.cpp Connect4App.cpp DuelApp.cpp PongApp.cpp TicTacToeApp.cpp)
 MUSIC=(SeqApp.cpp BallsApp.cpp)
 
 INC=(-I"$CORE/cores/arduino" -I"$CORE/variants/leonardo"

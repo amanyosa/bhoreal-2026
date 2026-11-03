@@ -20,6 +20,7 @@ namespace snake { extern const App app; }
 namespace connect4 { extern const App app; }
 namespace duel { extern const App app; }
 namespace pong { extern const App app; }
+namespace tictactoe { extern const App app; }
 
 // Shared drawing helper: two 3x5 digits (00-99) in rows firstRow..firstRow+4.
 void drawNumber(uint8_t firstRow, uint16_t value, uint8_t r, uint8_t g, uint8_t b);
