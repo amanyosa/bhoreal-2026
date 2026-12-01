@@ -10,7 +10,8 @@ Firmwares nous per al Bhoreal SLIM (graella de 8×8 botons amb LEDs RGB, ATmega3
 | `bhoreal_seq/` | Primer seqüenciador per passos (versió independent) i la **web app** (`webapp/`) que fa sonar el MIDI al navegador |
 | `bhoreal_talps/` | Primera versió del joc de pica el talp (independent) |
 | `firmwares/` | Versions guardades (`.hex` llestos per pujar) i instruccions de pujada i rescat |
-| `backup_bhoreal/` | Còpia del firmware original llegit de la placa abans de tocar res |
+
+> Aquest repositori **no inclou el firmware original del Bhoreal**. Abans de tocar res, llegeix el de la teva placa i guarda'n una còpia, perquè puguis tornar-hi (vegeu `firmwares/README.md`).
 
 ### Firmware de jocs
 Pica el talp, Simon, Memory (parelles), Frogger, Serp, Connecta 4, Duel de reflexos (2 jugadors), Pong (2 jugadors) i 3 en ratlla (2 jugadors o contra la màquina).
@@ -39,3 +40,13 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory bhoreal_seq/webapp
 ```
 
 Obre http://127.0.0.1:8765 a Chrome (necessita Web MIDI).
+
+## Llicència
+
+El codi és sota la llicència [MIT](LICENSE). Copyright © 2026 Arnau Mañosa i Martí.
+
+Tens una [traducció informativa al català](LLICENCIA.md); en cas de dubte, preval el text original en anglès.
+
+Els fitxers `.hex` ja compilats inclouen el nucli d'Arduino per a AVR (`Arduino.h`, `Wire`, `EEPROM`…), que va sota la llicència [LGPL-2.1](https://github.com/arduino/ArduinoCore-avr). El codi font d'aquest repositori és el que es compila amb aquest nucli.
+
+Aquest projecte és independent: no està afiliat als creadors del Bhoreal. «Bhoreal» és el nom de la placa per a la qual estan fets els firmwares.
